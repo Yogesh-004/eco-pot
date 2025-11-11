@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Material - Eco-Pots</title>
+    <meta name="description" content="Choose the waste material you'll use to create your eco-pot for classroom saplings.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .material-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+        
+        .material-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .material-card.selected {
+            border-color: var(--primary-green, #4CAF50);
+            background-color: var(--pale-green, #f1f8f4);
+        }
+        
+        .selected-display {
+            padding: 15px;
+            margin: 20px 0;
+            background: var(--pale-green, #f1f8f4);
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .next-button, .forms-button {
+            padding: 15px 35px;
+            border-radius: 30px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .next-button {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+        }
+        
+        .forms-button {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            color: white;
+        }
+        
+        .next-button:disabled, .forms-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .next-button:not(:disabled):hover, .forms-button:not(:disabled):hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        
+        .completion-notice {
+            display: none;
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .completion-notice.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .completion-notice h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .completion-notice p {
+            color: #856404;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <header class="page-header">
+        <div class="container">
+            <nav class="nav">
+                <div class="nav-brand">
+                    <h1>🌱 Eco-Pots</h1>
+                </div>
+                <div class="nav-links">
+                    <span class="step-indicator">Step 2 of 3</span>
+                </div>
+            </nav>
+            <div class="breadcrumb">
+                <a href="index.html">← Back to Home</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="materials-selection">
+            <div class="container">
+                <h1 class="page-title">Choose Your Waste Material</h1>
+                <p class="page-subtitle">Select the type of waste material you have available to transform into a plant pot</p>
+
+                <div class="materials-grid">
+                    <div class="material-card" data-material="plastic-bottles" onclick="selectMaterial('plastic-bottles')">
+                        <div class="material-icon">🍶</div>
+                        <h3>Plastic Bottles</h3>
+                        <p>Water bottles, soda bottles, containers, any plastic items that can hold soil</p>
+                        <div class="material-examples">
+                            <span>Examples:</span>
+                            <ul>
+                                <li>Water bottles (500ml-2L)</li>
+                                <li>Soda bottles</li>
+                                <li>Food containers</li>
+                                <li>Detergent bottles</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="material-card" data-material="ropes-strings" onclick="selectMaterial('ropes-strings')">
+                        <div class="material-icon">🪢</div>
+                        <h3>Ropes & Strings</h3>
+                        <p>Natural or synthetic ropes, twine, strings that can be woven or shaped into pots</p>
+                        <div class="material-examples">
+                            <span>Examples:</span>
+                            <ul>
+                                <li>Jute ropes</li>
+                                <li>Nylon strings</li>
+                                <li>Cotton ropes</li>
+                                <li>Twine or yarn</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="material-card" data-material="old-shoes" onclick="selectMaterial('old-shoes')">
+                        <div class="material-icon">👟</div>
+                        <h3>Old Shoes</h3>
+                        <p>Any type of footwear that can be converted into planters for small plants</p>
+                        <div class="material-examples">
+                            <span>Examples:</span>
+                            <ul>
+                                <li>Old sneakers</li>
+                                <li>Boots (any size)</li>
+                                <li>Sandals with sturdy base</li>
+                                <li>Any footwear that can hold soil</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="material-card" data-material="glass-jars" onclick="selectMaterial('glass-jars')">
+                        <div class="material-icon">🫙</div>
+                        <h3>Glass Jars</h3>
+                        <p>Jam jars, sauce jars, glass containers that can serve as transparent planters</p>
+                        <div class="material-examples">
+                            <span>Examples:</span>
+                            <ul>
+                                <li>Jam or pickle jars</li>
+                                <li>Sauce or spread jars</li>
+                                <li>Candle holders</li>
+                                <li>Any glass containers</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="material-card" data-material="metal-cans" onclick="selectMaterial('metal-cans')">
+                        <div class="material-icon">🥫</div>
+                        <h3>Metal Cans</h3>
+                        <p>Food cans, paint cans, metal containers that can be painted and used as planters</p>
+                        <div class="material-examples">
+                            <span>Examples:</span>
+                            <ul>
+                                <li>Food cans (various sizes)</li>
+                                <li>Paint or oil cans</li>
+                                <li>Metal tins</li>
+                                <li>Aluminum containers</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="material-card" data-material="other-materials" onclick="selectMaterial('other-materials')">
+                        <div class="material-icon">📦</div>
+                        <h3>Other Materials</h3>
+                        <p>Creative waste items that can be repurposed into plant containers</p>
+                        <div class="material-examples">
+                            <span>Examples:</span>
+                            <ul>
+                                <li>Old containers</li>
+                                <li>Broken pottery pieces</li>
+                                <li>Fabric scraps</li>
+                                <li>Other creative waste items</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="selection-controls">
+                    <div class="selected-display" id="selectedDisplay">
+                        <p>No material selected</p>
+                    </div>
+                    
+                    <div class="completion-notice" id="completionNotice">
+                        <h3>⚠️ Complete Microsoft Forms First</h3>
+                        <p>Please complete the Microsoft Forms registration before proceeding to the next page.</p>
+                        <p style="margin-top: 10px; font-weight: 600;">After submitting the form, return here and click "Next Page"</p>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button class="forms-button" id="formsButton" onclick="openMicrosoftForms()" disabled>
+                            📋 Complete Registration Form
+                        </button>
+                        <button class="next-button" id="nextButton" onclick="goToThankYouPage()" disabled>
+                            ➡️ Next Page
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="material-tips">
+            <div class="container">
+                <h2>Tips for Preparing Your Material</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <h3>🧼 Clean Thoroughly</h3>
+                        <p>Wash your selected material to remove any residue, labels, or contaminants</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>🔧 Ensure Drainage</h3>
+                        <p>Make sure your material can or will be modified to allow water drainage</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>🎨 Get Creative</h3>
+                        <p>Think about how you can decorate or modify your material to make it unique</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>📏 Size Matters</h3>
+                        <p>Consider the size - it should be appropriate for the sapling you'll receive</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Eco-Pots Initiative</h3>
+                    <p>Transforming waste into green classrooms, one student at a time.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Need Help?</h3>
+                    <p>If you're unsure about your material choice, feel free to contact us!</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/google-sheets.js"></script>
+    <script>
+        // Material Selection Logic
+        function selectMaterial(materialType) {
+            // Remove previous selection
+            document.querySelectorAll('.material-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Add selection to clicked card
+            const selectedCard = document.querySelector(`[data-material="${materialType}"]`);
+            if (selectedCard) {
+                selectedCard.classList.add('selected');
+            }
+            
+            // Store selection
+            sessionStorage.setItem('selectedMaterial', materialType);
+            
+            // Update display
+            const displayElement = document.getElementById('selectedDisplay');
+            const formsButton = document.getElementById('formsButton');
+            
+            if (displayElement) {
+                displayElement.innerHTML = `<p>✓ Selected: <strong>${formatMaterialName(materialType)}</strong></p>`;
+            }
+            
+            // Enable the forms button
+            if (formsButton) {
+                formsButton.disabled = false;
+            }
+            
+            // Check if forms was already opened
+            checkFormsStatus();
+        }
+
+        // Helper function to format material names
+        function formatMaterialName(material) {
+            return material.split('-').map(word => 
+                word.charAt(0).toUpperCase() + word.slice(1)
+            ).join(' ');
+        }
+
+        // Open Microsoft Forms in new tab
+        function openMicrosoftForms() {
+            const selectedMaterial = sessionStorage.getItem('selectedMaterial');
+            
+            if (!selectedMaterial) {
+                alert('Please select a material first!');
+                return;
+            }
+
+            // IMPORTANT: Replace this with your actual Microsoft Forms URL
+            const msFormsURL = 'https://forms.office.com/r/f3Vim0S7AC';
+            
+            // Mark that user opened the form
+            sessionStorage.setItem('msFormsOpened', 'true');
+            sessionStorage.setItem('msFormsOpenTime', Date.now().toString());
+            
+            // Open MS Forms in new tab
+            window.open(msFormsURL, '_blank');
+            
+            // Show the completion notice
+            document.getElementById('completionNotice').classList.add('show');
+            
+            // Enable next button after 10 seconds (giving time to complete form)
+            setTimeout(() => {
+                enableNextButton();
+            }, 10000);
+        }
+
+        // Enable the next button
+        function enableNextButton() {
+            const nextButton = document.getElementById('nextButton');
+            if (nextButton) {
+                nextButton.disabled = false;
+                nextButton.style.animation = 'pulse 1.5s ease infinite';
+            }
+        }
+
+        // Go to thank you page
+        function goToThankYouPage() {
+            const selectedMaterial = sessionStorage.getItem('selectedMaterial');
+            const msFormsOpened = sessionStorage.getItem('msFormsOpened');
+            
+            if (!selectedMaterial) {
+                alert('Please select a material first!');
+                return;
+            }
+            
+            if (!msFormsOpened) {
+                alert('Please complete the Microsoft Forms registration first!');
+                return;
+            }
+            
+            // Confirm they completed the form
+            const confirmed = confirm(
+                'Have you successfully submitted the Microsoft Forms?\n\n' +
+                'Click OK only if you have completed and submitted the form.\n' +
+                'Click Cancel if you need more time to complete the form.'
+            );
+            
+            if (confirmed) {
+                // Mark as completed
+                sessionStorage.setItem('msFormsCompleted', 'true');
+                
+                // Redirect to thanks page
+                window.location.href = 'thanks.html';
+            }
+        }
+
+        // Check forms status on load
+        function checkFormsStatus() {
+            const msFormsOpened = sessionStorage.getItem('msFormsOpened');
+            const selectedMaterial = sessionStorage.getItem('selectedMaterial');
+            
+            if (msFormsOpened === 'true' && selectedMaterial) {
+                // Show completion notice
+                document.getElementById('completionNotice').classList.add('show');
+                
+                // Enable next button
+                enableNextButton();
+            }
+        }
+
+        // On page load
+        window.addEventListener('load', () => {
+            // Restore material selection if it exists
+            const savedMaterial = sessionStorage.getItem('selectedMaterial');
+            if (savedMaterial) {
+                selectMaterial(savedMaterial);
+            }
+            
+            // Check if forms was already opened
+            checkFormsStatus();
+        });
+
+        // Add pulse animation for next button
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0%, 100% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

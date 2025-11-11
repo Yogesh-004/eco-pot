@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You - Eco-Pots</title>
+    <meta name="description" content="Thank you for joining the Eco-Pots initiative! Here are your registration details and next steps.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-green, #4CAF50);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .info-item label {
+            font-weight: 600;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .info-item span {
+            color: #333;
+            font-size: 16px;
+        }
+        
+        .summary-section {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+        
+        .summary-section h4 {
+            margin-bottom: 15px;
+            color: var(--primary-green, #4CAF50);
+        }
+        
+        .craft-description p {
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        .download-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .download-button, .print-button {
+            padding: 10px 20px;
+            border-radius: 6px;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .download-button {
+            background: var(--primary-green, #4CAF50);
+            color: white;
+        }
+        
+        .print-button {
+            background: #666;
+            color: white;
+        }
+        
+        .download-button:hover, .print-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <header class="success-header">
+        <div class="container">
+            <nav class="nav">
+                <div class="nav-brand">
+                    <h1>🌱 Eco-Pots</h1>
+                </div>
+                <div class="nav-links">
+                    <span class="step-indicator">Step 3 of 3 ✓</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="success-section">
+            <div class="container">
+                <div class="success-animation">
+                    <div class="celebration-icon">🎉</div>
+                    <h1 class="success-title">Thank You for Joining Our Green Initiative!</h1>
+                    <p class="success-subtitle">Your registration has been successfully submitted</p>
+                </div>
+
+                <div class="microsoft-forms-notice" id="microsoftFormsNotice" style="background: var(--pale-green, #e8f5e9); padding: 20px; border-radius: 12px; margin: 20px 0; border-left: 4px solid var(--primary-green, #4CAF50);">
+                    <h3 style="margin-bottom: 10px; color: var(--primary-green, #4CAF50);">✅ Microsoft Forms Completed</h3>
+                    <p style="margin: 0; color: #555;">Your registration details have been recorded. Below is your summary.</p>
+                </div>
+
+                <div class="registration-summary" id="registrationSummary">
+                    <h2>Registration Summary</h2>
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <h3>Registration Details</h3>
+                            <div class="registration-id" id="registrationId">
+                                <div class="loading-spinner"></div>
+                            </div>
+                        </div>
+
+                        <div class="summary-content" id="summaryContent">
+                            <div class="loading-spinner"></div>
+                            <p style="text-align: center; color: #666;">Loading your registration details...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="appreciation-message">
+                    <h2>🌟 Your Environmental Contribution Matters!</h2>
+                    <p>
+                        By participating in this initiative, you're not just creating a plant pot—you're making a meaningful contribution to
+                        environmental conservation. Your eco-pot will help reduce waste, bring greenery to our classrooms, and inspire others
+                        to join this sustainable movement.
+                    </p>
+                    <p>
+                        Every transformed waste item is a step toward a cleaner, greener future. Together, we're showing how small individual
+                        actions can create significant positive change for our environment.
+                    </p>
+                </div>
+
+                <div class="next-steps">
+                    <h2>What's Next?</h2>
+                    <div class="steps-timeline">
+                        <div class="timeline-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h3>Join Our Community</h3>
+                                <p>Connect with fellow participants and share your journey</p>
+                            </div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h3>Prepare Your Material</h3>
+                                <p>Clean and prepare your selected waste material for transformation</p>
+                            </div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h3>Receive Your Sapling</h3>
+                                <p>Collect your plant during the distribution event</p>
+                            </div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h3>Create & Share</h3>
+                                <p>Transform your material and share your creation with the community</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="community-section">
+            <div class="container">
+                <h2>Join Our Eco-Community</h2>
+                <p>Stay connected, share your progress, and get inspired by others</p>
+
+                <div class="community-links">
+                    <div class="community-card whatsapp-card">
+                        <div class="community-icon">💬</div>
+                        <h3>WhatsApp Community</h3>
+                        <p>Join our WhatsApp group to connect with fellow participants</p>
+                        <a href="https://chat.whatsapp.com/EbMED7leTk658FMieK2P5c?mode=wwt" target="_blank" class="community-button whatsapp-button">
+                            Join WhatsApp Group
+                        </a>
+                        <div class="qr-code" id="qrCode">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://chat.whatsapp.com/EbMED7leTk658FMieK2P5c" alt="WhatsApp Group QR Code" style="width: 200px; height: 200px; margin: 10px auto; display: block;">
+                        </div>
+                    </div>
+
+                    <div class="community-card email-card">
+                        <div class="community-icon">📧</div>
+                        <h3>Email Support</h3>
+                        <p>Have questions? Reach out to us via email</p>
+                        <a href="mailto:naturepot634@gmail.com" class="community-button email-button">
+                            naturepot634@gmail.com
+                        </a>
+                    </div>
+
+                    <div class="community-card share-card">
+                        <div class="community-icon">📤</div>
+                        <h3>Share Initiative</h3>
+                        <p>Encourage your friends to join this green movement</p>
+                        <button class="community-button share-button" onclick="shareInitiative()">
+                            Share with Friends
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Eco-Pots Initiative</h3>
+                    <p>Transforming waste into green classrooms, one student at a time.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="mailto:naturepot634@gmail.com">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/nature_club_of_kct?igsh=NWZ2MGg5MXhtbW12" target="_blank" class="social-link" title="Follow us on Instagram">📷</a>
+                        <a href="https://www.linkedin.com/in/nature-club-of-kumaraguru?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="social-link" title="Connect on LinkedIn">💼</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025-2026 Eco-Pots Initiative. Together for a greener tomorrow.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/google-sheets.js"></script>
+    <script>
+        // Helper function to format material names
+        function formatMaterialName(material) {
+            if (!material) return 'Not selected';
+            return material.split('-').map(word => 
+                word.charAt(0).toUpperCase() + word.slice(1)
+            ).join(' ');
+        }
+
+        // Load registration summary from sessionStorage
+        function loadRegistrationSummary() {
+            const registrationData = JSON.parse(sessionStorage.getItem('registrationData') || '{}');
+            const selectedMaterial = sessionStorage.getItem('selectedMaterial');
+            
+            // Generate registration ID
+            const regId = 'ECO-' + Date.now().toString().slice(-8);
+            document.getElementById('registrationId').innerHTML = `<strong style="color: var(--primary-green, #4CAF50);">ID: ${regId}</strong>`;
+            
+            // Check if we have data
+            if (!registrationData.name && !selectedMaterial) {
+                document.getElementById('summaryContent').innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: #999;">
+                        <p style="font-size: 18px; margin-bottom: 10px;">📋 No registration data found</p>
+                        <p>Your registration has been submitted via Microsoft Forms.</p>
+                        <p style="margin-top: 20px;">
+                            <a href="index.html" style="color: var(--primary-green, #4CAF50); text-decoration: underline;">Return to Home</a>
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Build summary HTML
+            const summaryHTML = `
+                <div class="summary-section">
+                    <h4>Personal Information</h4>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Name:</label>
+                            <span id="summaryName">${registrationData.name || 'N/A'}</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Roll Number:</label>
+                            <span id="summaryRollNumber">${registrationData.rollNumber || 'N/A'}</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Email:</label>
+                            <span id="summaryEmail">${registrationData.email || 'N/A'}</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Phone:</label>
+                            <span id="summaryPhone">${registrationData.phone || 'N/A'}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary-section">
+                    <h4>Academic Details</h4>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Department:</label>
+                            <span id="summaryDepartment">${registrationData.department || 'N/A'}</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Year of Study:</label>
+                            <span id="summaryYear">${registrationData.year || 'N/A'}</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Selected Material:</label>
+                            <span id="summaryMaterial">${formatMaterialName(selectedMaterial || registrationData.material)}</span>
+                        </div>
+                    </div>
+                </div>
+
+                ${registrationData.description ? `
+                <div class="summary-section">
+                    <h4>Craft Vision</h4>
+                    <div class="craft-description">
+                        <p id="summaryDescription">${registrationData.description}</p>
+                    </div>
+                </div>
+                ` : ''}
+
+                <div class="summary-footer">
+                    <div class="registration-date" id="registrationDate">
+                        Registered on: ${new Date().toLocaleDateString('en-IN', {
+                            day: 'numeric',
+                            month: 'long',
+                            year: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        })}
+                    </div>
+                    <div class="download-options">
+                        <button class="download-button" onclick="downloadSummary()">
+                            📄 Download Summary
+                        </button>
+                        <button class="print-button" onclick="window.print()">
+                            🖨️ Print Summary
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('summaryContent').innerHTML = summaryHTML;
+            
+            // Mark as completed
+            sessionStorage.setItem('msFormsCompleted', 'true');
+            sessionStorage.removeItem('msFormsInProgress');
+        }
+
+        // Download summary as text file
+        function downloadSummary() {
+            const registrationData = JSON.parse(sessionStorage.getItem('registrationData') || '{}');
+            const selectedMaterial = sessionStorage.getItem('selectedMaterial');
+            
+            const summaryText = `
+ECO-POTS REGISTRATION SUMMARY
+================================
+
+-----------------
+Selected Material: ${formatMaterialName(selectedMaterial || registrationData.material)}
+
+${registrationData.description ? `CRAFT VISION
+------------
+${registrationData.description}
+` : ''}
+Registration Date: ${new Date().toLocaleDateString('en-IN')}
+================================
+Thank you for joining the Eco-Pots Initiative!
+
+Contact: naturepot634@gmail.com
+WhatsApp: https://chat.whatsapp.com/EbMED7leTk658FMieK2P5c
+            `;
+            
+            const blob = new Blob([summaryText], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `eco-pots-registration-${Date.now()}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+
+        // Share initiative function
+        function shareInitiative() {
+            const shareText = 'Join the Eco-Pots Initiative! Transform waste into plant pots and help create greener classrooms. 🌱';
+            const shareUrl = window.location.origin;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Eco-Pots Initiative',
+                    text: shareText,
+                    url: shareUrl
+                }).catch(err => console.log('Error sharing:', err));
+            } else {
+                // Fallback: Copy to clipboard
+                const fullText = `${shareText}\n${shareUrl}`;
+                navigator.clipboard.writeText(fullText)
+                    .then(() => alert('✓ Link copied to clipboard! Share it with your friends.'))
+                    .catch(() => {
+                        prompt('Copy this link to share:', shareUrl);
+                    });
+            }
+        }
+
+        // On page load
+        window.addEventListener('load', () => {
+            loadRegistrationSummary();
+            
+            // Update MS Forms notice based on completion
+            const msFormsCompleted = sessionStorage.getItem('msFormsCompleted');
+            const noticeElement = document.getElementById('microsoftFormsNotice');
+            
+            if (msFormsCompleted === 'true' && noticeElement) {
+                noticeElement.style.display = 'block';
+            }
+        });
+
+        // Prevent going back to material selection after completion
+        window.addEventListener('popstate', function(event) {
+            if (sessionStorage.getItem('msFormsCompleted') === 'true') {
+                history.pushState(null, null, window.location.href);
+                if (confirm('Your registration is complete. Do you want to return to the home page?')) {
+                    window.location.href = 'index.html';
+                }
+            }
+        });
+
+        // Push state on load to handle back button
+        history.pushState(null, null, window.location.href);
+    </script>
+</body>
+</html>
