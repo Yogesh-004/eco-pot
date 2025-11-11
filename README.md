@@ -284,4 +284,5 @@ Every registration represents:
 - ✅ One student engaged in environmental action
 - ✅ Increased awareness about sustainability
 
-Together, we're making classrooms greener, one eco-pot at a time! 🌱
+Together, we're making classrooms greener, one eco-pot at a time! 🌱#   e c o - p o t  
+ 
